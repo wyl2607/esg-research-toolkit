@@ -83,10 +83,10 @@ def _pymupdf_page_text(page) -> str:
 
 
 def _extract_with_pymupdf(pdf_path: Path) -> str:
-    import fitz  # PyMuPDF
+    import pymupdf
 
     pages: list[str] = []
-    with fitz.open(str(pdf_path)) as doc:
+    with pymupdf.open(str(pdf_path)) as doc:
         for page in doc:
             cleaned = _clean_page_text(_pymupdf_page_text(page))
             if cleaned:

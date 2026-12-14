@@ -1,6 +1,6 @@
 from pathlib import Path
 
-import fitz
+import pymupdf
 import pytest
 
 from report_parser.extractor import _pymupdf_page_text, _clean_page_text
@@ -24,7 +24,7 @@ def test_regression_page_contains_needle(pdf_path: str, page_idx: int, needle: s
     if not path.exists():
         pytest.skip(f"PDF not present (gitignored): {path}")
 
-    doc = fitz.open(str(path))
+    doc = pymupdf.open(str(path))
     try:
         page = doc[page_idx]
         cleaned = _clean_page_text(_pymupdf_page_text(page))
@@ -45,7 +45,7 @@ def test_salzgitter_pua_restored_full_doc_and_page11_has_digits() -> None:
 
     pua_chars = [chr(0xF030 + i) for i in range(10)]
 
-    doc = fitz.open(str(path))
+    doc = pymupdf.open(str(path))
     try:
         # 断言 A：全文无残留 PUA
         for i, page in enumerate(doc):
