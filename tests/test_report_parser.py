@@ -117,9 +117,9 @@ def test_clean_page_text_normalizes_pua_digits() -> None:
 def _write_misaligned_table_pdf(pdf_path) -> None:
     """构造文本层列序错乱的表格 PDF：单元格按列优先写入，
     纯文本流提取会把列读成行（#59 Uniper / Salzgitter 列裁位模式）。"""
-    import fitz
+    import pymupdf
 
-    doc = fitz.open()
+    doc = pymupdf.open()
     page = doc.new_page(width=400, height=300)
     page.insert_text((50, 45), "Salzgitter energy disclosure")
 

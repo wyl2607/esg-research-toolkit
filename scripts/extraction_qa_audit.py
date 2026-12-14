@@ -95,13 +95,13 @@ CHAT_COMPLETIONS_URL = settings.openai_base_url.rstrip("/") + "/chat/completions
 def extract_pdf_pages(pdf_path: Path) -> PDFContext | None:
     """Extract PDF text split by pages."""
     try:
-        import fitz  # PyMuPDF
+        import pymupdf
     except ImportError:
         return None
 
     try:
         pages = []
-        with fitz.open(str(pdf_path)) as doc:
+        with pymupdf.open(str(pdf_path)) as doc:
             for page_num, page in enumerate(doc, start=1):
                 text = page.get_text("text") or ""
                 # clean
